@@ -1,0 +1,17 @@
+import random
+
+def get_numbers_ticket(min, max, quantity):
+    # Встановлення чисел
+    if min < 1 or max > 1000 or min > max:
+        return []
+    if quantity < 1 or quantity > (max - min + 1):
+        return []
+    
+    # Генерація унікальних чисел
+    numbers = random.sample(range(min, max + 1), quantity)
+
+    # Повернення випадкових чисел    
+    return numbers
+
+lottery_numbers = get_numbers_ticket(20, 80, 4)
+print("Числа", lottery_numbers)
